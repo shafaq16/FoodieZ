@@ -1,0 +1,6 @@
+.app-download { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 50px; margin-bottom: 100px; padding: 48px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.app-download h2 em { color: var(--accent); font-style: normal; }
+.app-download-copy { max-width: 380px; }
+.app-download-copy p { margin: 0 0 23px; font-size: 14px; }
+
+@media (max-width: 640px) { .app-download { grid-template-columns: 1fr; gap: 22px; margin-bottom: 70px; padding: 34px 0; } }

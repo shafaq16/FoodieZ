@@ -1,0 +1,1 @@
+.verify-page { display: grid; place-items: center; gap: 14px; min-height: 480px; color: var(--ink-soft); font-size: 13px; }.verify-loader { width: 34px; height: 34px; border: 2px solid var(--line); border-top-color: var(--accent); border-radius: 50%; animation: spin .8s linear infinite; }@keyframes spin { to { transform: rotate(360deg); } }
