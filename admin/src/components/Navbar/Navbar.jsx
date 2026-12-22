@@ -4,7 +4,7 @@ import "./Navbar.css";
 const Navbar = ({ theme, toggleTheme }) => (
   <header className="admin-navbar">
     <div className="admin-brand">
-      <span className="admin-brand-mark">V</span>
+      <span className="admin-brand-mark">Z</span>
       <div>
         <strong>FoodieZ</strong>
         <small>operations desk</small>

@@ -2,12 +2,22 @@ import orderModel from './../models/orderModel.js';
 import userModel from './../models/userModel.js';
 import Stripe from "stripe"
 
-const stripe =  new Stripe(process.env.STRIPE_SECRET_KEY)
+const getStripe = () => {
+    if (!process.env.STRIPE_SECRET_KEY) {
+        return null;
+    }
+    return new Stripe(process.env.STRIPE_SECRET_KEY);
+}
 
 // Placing user order for frontend
 const placeOrder = async (req, res) =>{
 
-    const frontend_url = process.env.FRONTEND_URL || 'http://localhost:5174';
+    const frontend_url = (process.env.FRONTEND_URL || 'http://localhost:5174').replace(/\/+$/, '');
+    const stripe = getStripe();
+
+    if (!stripe) {
+        return res.json({ success: false, message: 'Stripe is not configured on the server' });
+    }
 
     try {
         const newOrder = new orderModel({

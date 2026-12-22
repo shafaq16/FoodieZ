@@ -4,7 +4,7 @@ const Footer = () => (
   <footer id="footer" className="footer">
     <div className="footer-inner page-container">
       <div className="footer-brand">
-        <span className="brand-mark">V</span>
+        <span className="brand-mark">Z</span>
         <h2>FoodieZ</h2>
         <p>Food with a point of view. Delivered with none of the fuss.</p>
       </div>

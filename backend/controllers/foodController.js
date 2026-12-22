@@ -4,8 +4,14 @@ import fs from 'fs'
 
 const addFood = async (req, res) => {
     try {
+        if (!req.file) {
+            return res.json({ success: false, message: 'Image is required' })
+        }
+
         const result = await cloudinary.uploader.upload(req.file.path, { folder: "food_delivery" });
-        fs.unlinkSync(req.file.path); // Delete temp local file
+        if (fs.existsSync(req.file.path)) {
+            fs.unlinkSync(req.file.path); // Delete temp local file
+        }
 
         const food = new foodModel({
             name: req.body.name,
@@ -17,6 +23,10 @@ const addFood = async (req, res) => {
         await food.save();
         res.json({ success: true, message: 'Food Added' })
     } catch (error) {
+        if (req.file?.path && fs.existsSync(req.file.path)) {
+            fs.unlinkSync(req.file.path);
+        }
+        console.log(error)
         res.json({ success: false, message: 'Cloudinary Upload Error' })
     }
 }
@@ -38,7 +48,12 @@ const listFood = async (req,res) =>{
 const removeFood = async (req,res)=>{
     try {
         const food = await foodModel.findById(req.body.id);
-        fs.unlink(`uploads/${food.image}`,()=>{})
+        if (!food) {
+            return res.json({success:false, message:'Food item not found'})
+        }
+        if (!process.env.VERCEL && food.image && !food.image.startsWith('http')) {
+            fs.unlink(`uploads/${food.image}`,()=>{})
+        }
 
         await foodModel.findByIdAndDelete(req.body.id)
         res.json({success:true,message:'Food Removed'})

@@ -5,14 +5,14 @@ const ThemeContext = createContext(null)
 
 export const ThemeProvider = ({ children }) => {
   const [theme, setTheme] = useState(() => {
-    const stored = localStorage.getItem('morrow-theme')
+    const stored = localStorage.getItem('foodiez-theme')
     if (stored) return stored
     return window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
   })
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme
-    localStorage.setItem('morrow-theme', theme)
+    localStorage.setItem('foodiez-theme', theme)
   }, [theme])
 
   const value = useMemo(() => ({
