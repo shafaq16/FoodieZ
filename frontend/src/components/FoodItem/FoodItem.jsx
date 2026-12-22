@@ -8,7 +8,10 @@ const FoodItem = ({ _id, name, price, description, image }) => {
   
   // This logic checks if the image is a Cloudinary URL (starts with http ) 
   // or a local filename from your backend.
-  const imageSrc = image.startsWith('http' ) ? image : `${url}/images/${image}`;
+  const imageSrc =
+  image.startsWith('http') || image.startsWith('/') || image.startsWith('data:')
+    ? image
+    : `${url}/images/${image}`;
 
   return (
     <article className="food-card">
