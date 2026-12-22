@@ -7,17 +7,24 @@ import "./Navbar.css";
 
 const Navbar = ({ setShowLogin }) => {
   const [menuOpen, setMenuOpen] = useState(false);
-  const { getTotalCartAmount, cartItems, token, setToken } =
+  const { getTotalCartAmount, cartItems, token, user, favorites, logout: clearSession } =
     useContext(StoreContext);
   const { theme, toggleTheme } = useTheme();
   const location = useLocation();
   const navigate = useNavigate();
 
   const logout = () => {
-    localStorage.removeItem("token");
-    setToken("");
+    clearSession();
+    document.activeElement?.blur?.();
     navigate("/");
   };
+
+  const navigateFromProfile = (path) => {
+    document.activeElement?.blur?.();
+    navigate(path);
+  };
+
+  const profileInitial = user?.name?.trim()?.charAt(0)?.toUpperCase() || "U";
 
   const closeMenu = () => setMenuOpen(false);
   const isHome = location.pathname === "/";
@@ -111,14 +118,43 @@ const Navbar = ({ setShowLogin }) => {
                 type="button"
                 aria-label="Open account menu"
               >
-                <span className="profile-initial">M</span>
+                <span className="profile-initial">{profileInitial}</span>
                 <span className="profile-chevron">⌄</span>
               </button>
-              <div className="profile-dropdown">
-                <button onClick={() => navigate("/myorders")}>
-                  Your orders
+              <div className="profile-dropdown" role="menu">
+                <button
+                  type="button"
+                  role="menuitem"
+                  onClick={() => navigateFromProfile("/profile")}
+                >
+                  My Profile
                 </button>
-                <button onClick={logout}>Sign out</button>
+                <button
+                  type="button"
+                  role="menuitem"
+                  onClick={() => navigateFromProfile("/myorders")}
+                >
+                  Orders
+                </button>
+                <button
+                  type="button"
+                  role="menuitem"
+                  onClick={() => navigateFromProfile("/favorites")}
+                >
+                  <span>Favorites</span>
+                  {favorites.length > 0 && (
+                    <span className="profile-badge">{favorites.length}</span>
+                  )}
+                </button>
+                <div className="profile-divider" />
+                <button
+                  type="button"
+                  role="menuitem"
+                  className="profile-signout"
+                  onClick={logout}
+                >
+                  Sign out
+                </button>
               </div>
             </div>
           )}

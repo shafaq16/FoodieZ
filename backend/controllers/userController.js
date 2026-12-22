@@ -20,7 +20,11 @@ const loginUser = async (req,res) =>{
         }
 
         const token = createToken(user._id);
-        res.json({success:true, token})
+        res.json({
+            success:true,
+            token,
+            user:{ name:user.name, email:user.email, favorites:user.favorites || [] }
+        })
     } catch (error) {
         console.log(error)
         res.json({success:false, message:'Error'})
@@ -63,7 +67,11 @@ const registerUser = async (req, res) =>{
 
       const user =  await newUser.save()
       const token = createToken(user._id)
-      res.json({success:true, token})
+      res.json({
+          success:true,
+          token,
+          user:{ name:user.name, email:user.email, favorites:user.favorites || [] }
+      })
 
     } catch (error) {
         console.log(error)
@@ -71,4 +79,45 @@ const registerUser = async (req, res) =>{
     }
 }
 
-export {loginUser, registerUser}
+// get authenticated user profile
+const getProfile = async (req, res) => {
+    try {
+        const user = await userModel.findById(req.body.userId).select('name email favorites');
+        if (!user) {
+            return res.json({ success: false, message: 'User not found' });
+        }
+        res.json({
+            success: true,
+            user: { name: user.name, email: user.email, favorites: user.favorites || [] }
+        });
+    } catch (error) {
+        console.log(error);
+        res.json({ success: false, message: 'Error' });
+    }
+};
+
+// toggle favorite food item
+const toggleFavorite = async (req, res) => {
+    try {
+        const { itemId } = req.body;
+        if (!itemId) {
+            return res.json({ success: false, message: 'Item ID is required' });
+        }
+        const user = await userModel.findById(req.body.userId);
+        if (!user) {
+            return res.json({ success: false, message: 'User not found' });
+        }
+        const current = Array.isArray(user.favorites) ? user.favorites : [];
+        const exists = current.includes(itemId);
+        const favorites = exists
+            ? current.filter((id) => id !== itemId)
+            : [...current, itemId];
+        await userModel.findByIdAndUpdate(req.body.userId, { favorites });
+        res.json({ success: true, favorites });
+    } catch (error) {
+        console.log(error);
+        res.json({ success: false, message: 'Error' });
+    }
+};
+
+export {loginUser, registerUser, getProfile, toggleFavorite}

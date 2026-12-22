@@ -1,0 +1,2 @@
+.favorites-page { padding-top: 70px; padding-bottom: 110px; }
+.favorites-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 22px; }

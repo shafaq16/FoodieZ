@@ -3,8 +3,9 @@ import { StoreContext } from '../context/StoreContext'
 import './FoodItem.css'
 
 const FoodItem = ({ _id, name, price, description, image }) => {
-  const { cartItems, addToCart, removeFromCart, url } = useContext(StoreContext)
+  const { cartItems, addToCart, removeFromCart, favorites, toggleFavorite, url } = useContext(StoreContext)
   const quantity = cartItems[_id] || 0
+  const isFavorite = favorites.includes(_id)
   
   // This logic checks if the image is a Cloudinary URL (starts with http ) 
   // or a local filename from your backend.
@@ -18,6 +19,15 @@ const FoodItem = ({ _id, name, price, description, image }) => {
       <div className="food-card-image">
         <img src={imageSrc} alt={name} />
         <span className="food-card-tag">Kitchen pick</span>
+        <button
+          type="button"
+          className={`favorite-button ${isFavorite ? 'is-active' : ''}`}
+          onClick={() => toggleFavorite(_id)}
+          aria-label={isFavorite ? `Remove ${name} from favorites` : `Save ${name} to favorites`}
+          aria-pressed={isFavorite}
+        >
+          {isFavorite ? '♥' : '♡'}
+        </button>
         {quantity === 0 ? (
           <button className="add-button" onClick={() => addToCart(_id)} aria-label={`Add ${name} to cart`}>+</button>
         ) : (

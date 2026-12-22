@@ -8,6 +8,8 @@ import Cart from './pages/Cart/Cart'
 import PlaceOrder from './pages/PlaceOrder/PlaceOrder'
 import Verify from './pages/Verify/Verify'
 import MyOrders from './pages/MyOrders/MyOrders'
+import Profile from './pages/Profile/Profile'
+import Favorites from './pages/Favorites/Favorites'
 
 const App = () => {
   const [showLogin, setShowLogin] = useState(false)
@@ -24,6 +26,8 @@ const App = () => {
             <Route path="/order" element={<PlaceOrder />} />
             <Route path="/verify" element={<Verify />} />
             <Route path="/myorders" element={<MyOrders />} />
+            <Route path="/profile" element={<Profile setShowLogin={setShowLogin} />} />
+            <Route path="/favorites" element={<Favorites />} />
           </Routes>
         </main>
       </div>

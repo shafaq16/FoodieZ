@@ -5,7 +5,7 @@ import { StoreContext } from '../context/StoreContext'
 import './LoginPopup.css'
 
 const LoginPopup = ({ setShowLogin }) => {
-  const { url, setToken } = useContext(StoreContext)
+  const { url, setToken, setUser, loadUserProfile } = useContext(StoreContext)
   const [currentState, setCurrentState] = useState('Login')
   const [data, setData] = useState({ name: '', email: '', password: '' })
 
@@ -14,7 +14,20 @@ const LoginPopup = ({ setShowLogin }) => {
     event.preventDefault()
     try {
       const response = await axios.post(`${url}/api/user/${currentState === 'Login' ? 'login' : 'register'}`, data)
-      if (response.data.success) { setToken(response.data.token); localStorage.setItem('token', response.data.token); setShowLogin(false) }
+      if (response.data.success) {
+        setToken(response.data.token)
+        localStorage.setItem('token', response.data.token)
+        if (response.data.user) {
+          const profile = { name: response.data.user.name, email: response.data.user.email }
+          setUser(profile)
+          localStorage.setItem('user', JSON.stringify(profile))
+          if (Array.isArray(response.data.user.favorites)) {
+            localStorage.setItem('foodiez-favorites', JSON.stringify(response.data.user.favorites))
+          }
+        }
+        loadUserProfile(response.data.token)
+        setShowLogin(false)
+      }
       else alert(response.data.message)
     } catch (error) {
       const message = error.response?.data?.message
