@@ -70,6 +70,15 @@ const Navbar = ({ setShowLogin }) => {
           <a href="#footer" onClick={closeMenu}>
             Contact
           </a>
+          <a
+            href={import.meta.env.VITE_ADMIN_URL || "https://foodiez-admin-nu.vercel.app"}
+            target="_blank"
+            rel="noreferrer"
+            className="nav-admin-link"
+            onClick={closeMenu}
+          >
+            Admin ↗
+          </a>
         </nav>
         <div className="navbar-actions">
           <button
@@ -146,6 +155,17 @@ const Navbar = ({ setShowLogin }) => {
                     <span className="profile-badge">{favorites.length}</span>
                   )}
                 </button>
+                <a
+                  role="menuitem"
+                  className="profile-admin-link"
+                  href={import.meta.env.VITE_ADMIN_URL || "https://foodiez-admin-nu.vercel.app"}
+                  target="_blank"
+                  rel="noreferrer"
+                  onClick={() => document.activeElement?.blur?.()}
+                >
+                  <span>Admin Dashboard</span>
+                  <span>↗</span>
+                </a>
                 <div className="profile-divider" />
                 <button
                   type="button"
