@@ -2,10 +2,11 @@ import { useContext } from 'react'
 import { StoreContext } from '../context/StoreContext'
 import './FoodItem.css'
 
-const FoodItem = ({ _id, name, price, description, image }) => {
+const FoodItem = ({ _id, name, price, description, image, inStock, stockCount }) => {
   const { cartItems, addToCart, removeFromCart, favorites, toggleFavorite, url } = useContext(StoreContext)
   const quantity = cartItems[_id] || 0
   const isFavorite = favorites.includes(_id)
+  const isOutOfStock = inStock === false || Number(stockCount) === 0
   
   // This logic checks if the image is a Cloudinary URL (starts with http ) 
   // or a local filename from your backend.
@@ -15,10 +16,12 @@ const FoodItem = ({ _id, name, price, description, image }) => {
     : `${url}/images/${image}`;
 
   return (
-    <article className="food-card">
+    <article className={`food-card ${isOutOfStock ? 'is-out-of-stock' : ''}`}>
       <div className="food-card-image">
         <img src={imageSrc} alt={name} />
-        <span className="food-card-tag">Kitchen pick</span>
+        <span className={`food-card-tag ${isOutOfStock ? 'is-out' : ''}`}>
+          {isOutOfStock ? 'Out of stock' : 'Kitchen pick'}
+        </span>
         <button
           type="button"
           className={`favorite-button ${isFavorite ? 'is-active' : ''}`}
@@ -28,7 +31,9 @@ const FoodItem = ({ _id, name, price, description, image }) => {
         >
           {isFavorite ? '♥' : '♡'}
         </button>
-        {quantity === 0 ? (
+        {isOutOfStock ? (
+          <span className="out-of-stock-pill">Unavailable</span>
+        ) : quantity === 0 ? (
           <button className="add-button" onClick={() => addToCart(_id)} aria-label={`Add ${name} to cart`}>+</button>
         ) : (
           <div className="quantity-control">

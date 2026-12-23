@@ -85,6 +85,10 @@ const StoreContextProvider = (props) => {
   };
 
   const addToCart = async (itemId) => {
+    const product = food_list.find((item) => item._id === itemId);
+    if (product && (product.inStock === false || Number(product.stockCount) === 0)) {
+      return;
+    }
     if (!cartItems[itemId]) {
       setCartItems((prev) => ({ ...prev, [itemId]: 1 }));
     } else {
@@ -126,8 +130,9 @@ const StoreContextProvider = (props) => {
  const fetchFoodList = async () => {
     try {
       const response = await axios.get(url + "/api/food/list");
-      if (response.data.success) {
-          setFoodList([...static_food_list, ...response.data.data]);
+      if (response.data.success && Array.isArray(response.data.data)) {
+        // Use the live database catalog as source of truth so admin adds/removes/stock changes take effect immediately
+        setFoodList(response.data.data);
       }
     } catch (error) {
       console.error("Failed to fetch menu from backend:", error);

@@ -30,6 +30,13 @@ const MyOrders = () => {
     return 0
   }
 
+  const formatOrderDate = (value) => {
+    if (!value) return 'Placed recently'
+    const d = new Date(value)
+    if (Number.isNaN(d.getTime())) return 'Placed recently'
+    return d.toLocaleString(undefined, { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' })
+  }
+
   return (
     <section className="orders-page page-container">
       <div className="page-heading">
@@ -65,7 +72,7 @@ const MyOrders = () => {
               </div>
               <div className="order-card-bottom">
                 <span className="status-dot" /> <span>{order.status}</span>
-                <span className="order-date">Placed recently</span>
+                <span className="order-date">{formatOrderDate(order.date || order.createdAt)}</span>
                 <button type="button" onClick={() => toggleTracking(order._id)}>
                   {trackingId === order._id ? 'Close tracking' : 'Track order'} <span>{trackingId === order._id ? '↑' : '↗'}</span>
                 </button>
