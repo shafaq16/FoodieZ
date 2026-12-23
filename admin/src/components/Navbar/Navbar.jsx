@@ -14,6 +14,14 @@ const Navbar = ({ theme, toggleTheme }) => (
       <span className="admin-status">
         <i /> Kitchen online
       </span>
+      <a
+        href="https://foodie-z.vercel.app"
+        target="_blank"
+        rel="noreferrer"
+        style={{ fontSize: "11px", fontWeight: 700, color: "var(--admin-accent)" }}
+      >
+        Storefront ↗
+      </a>
       <button
         className="admin-theme"
         type="button"

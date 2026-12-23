@@ -13,6 +13,13 @@ const Footer = () => (
         <a href="/#menu">Menu</a>
         <a href="/#app-download">Our promise</a>
         <a href="/myorders">Your orders</a>
+        <a
+          href={import.meta.env.VITE_ADMIN_URL || "https://foodiez-admin-nu.vercel.app"}
+          target="_blank"
+          rel="noreferrer"
+        >
+          Admin dashboard ↗
+        </a>
       </div>
       <div className="footer-column">
         <p className="footer-label">Say hello</p>
